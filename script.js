@@ -1,4 +1,4 @@
-// Two small things to try, and a badge that swings.
+// Two small things to try.
 (() => {
   // Nutrition: a small version of the pasta-lunch activity.
   const plate = document.querySelector("[data-plate]");
@@ -30,20 +30,6 @@
     }));
   }
 
-  // Give the badge a nudge and it swings again.
-  const lanyard = document.querySelector(".lanyard");
-  if (lanyard) {
-    let settled = false;
-    lanyard.addEventListener("animationend", () => { settled = true; });
-    lanyard.addEventListener("pointerenter", () => {
-      if (!settled) return;
-      settled = false;
-      lanyard.classList.remove("again");
-      void lanyard.offsetWidth;
-      lanyard.classList.add("again");
-    });
-  }
-
   // Research: code a student message with our codebook. The messages are made up.
   const coder = document.querySelector("[data-coder]");
   if (coder) {
@@ -70,5 +56,42 @@
     }));
     coder.querySelector("[data-next]").addEventListener("click", () => { at = (at + 1) % messages.length; show(); });
     show();
+  }
+})();
+
+// Quiet by default. Things move only when someone hovers, focuses, taps or scrolls to them on a phone.
+(() => {
+  // The cup in the header fills as you read.
+  const root = document.documentElement;
+  let queued = false;
+  const pour = () => {
+    queued = false;
+    const room = root.scrollHeight - innerHeight;
+    root.style.setProperty("--fill", room > 0 ? Math.min(1, scrollY / room).toFixed(3) : 1);
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pour); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  pour();
+
+  // The cup in the footer changes the invitation.
+  const cup = document.querySelector(".sign .cup");
+  const line = document.querySelector(".sign h2");
+  cup.addEventListener("click", () => {
+    const on = cup.getAttribute("aria-pressed") !== "true";
+    cup.setAttribute("aria-pressed", String(on));
+    cup.closest(".foot").classList.toggle("coffee", on);
+    line.textContent = on ? "Let’s talk over coffee." : "Let’s work together.";
+  });
+
+  // Phones and tablets have no hover, so each piece plays once when it scrolls into view.
+  if (matchMedia("(hover: none)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      seen.unobserve(target);
+      target.classList.add("play");
+      if (target.classList.contains("workcard")) setTimeout(() => target.classList.remove("play"), 5500);
+    }), { threshold: .7 });
+    document.querySelectorAll("[data-play]").forEach((el) => seen.observe(el));
   }
 })();
