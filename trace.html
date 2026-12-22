@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace · Ruilin Wu</title>
+<meta name="description" content="Links every design decision to a real quote.">
+<meta property="og:title" content="Trace · Ruilin Wu">
+<meta property="og:description" content="Links every design decision to a real quote.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315151c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-weight='700' font-size='19' text-anchor='middle' fill='%23ffd14d' transform='rotate(-8 16 16)'%3ER%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html">Ruilin Wu</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="resume.pdf">Resume</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="case">
+<header class="case-hero c-green"><div class="wrap">
+  <div><p class="name2">AI research tool</p><h1>Trace</h1><p class="lede">Messy research notes in. Insights backed by exact quotes out. AI does the sorting, the designer decides.</p><a class="btn" href="https://trace-virid-two.vercel.app/">Try the demo</a></div>
+  <div class="mock"><div class="win"><img src="media/proto/trace-3.webp" width="1400" height="875" alt="Trace showing one design decision with its reasoning, on a computer and a phone"></div><div class="tel"><img src="media/proto/trace-m.webp" width="488" height="1000" alt=""></div></div>
+</div></header>
+<div class="wrap"><dl class="facts"><div><dt>Role</dt><dd>Research, design, development</dd></div><div><dt>Timeline</dt><dd>November 2026</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Tools</dt><dd>Next.js, TypeScript, Claude API, Notion API</dd></div></dl></div>
+<article class="wrap story c-green">
+<section class="part"><div class="text"><p>By my third design project of the semester, the same thing had gone wrong twice. My research was spread across different tools, I was sorting it by hand, and when I needed to explain why I’d designed something a certain way, I had to go digging for the answer.</p>
+<p>Trace is the tool I wanted at that moment. You paste in messy notes. It cleans them up, pulls out insights with the quote behind each one, and lets you link your decisions back to them. Later, you can ask why, and get the person’s own words.</p>
+<figure class="fig "><ol class="thread"><li><small>A traveler said</small><q>No single platform gives you the real total price upfront.</q></li><li><small>What I took from it</small>Budget travelers can’t see the real total price.</li><li><small>What I decided</small>Show the all-in trip cost on every option.</li></ol><figcaption>One thread from TripScout, my sample project. The interview was simulated.</figcaption></figure>
+</div><div class="margin"><aside class="mn"><b>Product thinking</b><p>I was my own first user, so I started from one annoying question instead of a feature list.</p></aside></div></section>
+<section class="part"><div class="text"><h2>The AI told me “5 of 5.” It wasn’t true.</h2>
+<p>Early on, Trace reported that five out of five participants agreed on something. It looked great. Then I read the quotes, and they didn’t support it. If I hadn’t checked, that would have gone straight into a design.</p>
+<p>I made the matching rules stricter, but I didn’t want to rely on the model to check itself. Now plain code looks for every quote in the original notes. If the words aren’t there, the quote gets flagged.</p>
+<figure class="fig "><pre tabindex="0"><code>export function locateQuote(source: string, quote: string) {
+  const q = cleanQuote(quote);
+
+  <em>// The exact words are in the notes. Keep it.</em>
+  const exact = source.indexOf(q);
+  if (exact !== -1) return { start: exact, end: exact + q.length };
+
+  <em>// Same words, but different line breaks or quote marks? Still fine.</em>
+  const idx = normalize(source).indexOf(normalize(q));
+  if (idx !== -1) return toOriginalPosition(idx);
+
+  <em>// Anything else is the model talking, not the person.</em>
+  return null;
+}</code></pre><figcaption>The heart of the check, shortened from Trace’s code.</figcaption></figure>
+</div><div class="margin"><aside class="mn"><b>Building with AI</b><p>Smaller agents each do one job: clean notes, extract insights, match evidence, suggest a rationale. Code checks the part that can be checked.</p></aside></div></section>
+<section class="part"><div class="text"><h2>What the AI doesn’t get to do</h2>
+<p>Claude sorts, matches and suggests. It never decides. Suggestions are labeled “not decided,” and nothing counts as an insight until I’ve accepted it. That was the most important design choice in the project, and it has nothing to do with the model.</p>
+<figure class="fig shot"><img src="media/proto/trace-2.webp" width="1400" height="875" loading="lazy" alt="Trace’s insight list, with a source quote under each insight and a label reading weak evidence"><figcaption>Each insight keeps its quote, and a warning when the evidence is weak.</figcaption></figure>
+</div><div class="margin"><aside class="mn"><b>Interaction design</b><p>The interface shows doubt. Weak evidence says so, and unlinked insights are counted at the top.</p></aside></div></section>
+<section class="part"><div class="text"><h2>Notion is the memory</h2>
+<p>Trace connects to my Notion workspace. When I accept an insight or make a decision, it’s saved there, next to the source it came from, so the research outlives the app.</p>
+<figure class="fig shot"><img src="media/proto/trace-notion.webp" width="1200" height="760" loading="lazy" alt="The Trace workspace in Notion, with pages for the Trace index, TripScout and a sample project"><figcaption>The Trace workspace in Notion.</figcaption></figure>
+</div><div class="margin"><aside class="mn"><b>API integration</b><p>I wrote the rules for organizing the workspace first, then built the sync to follow them.</p></aside></div></section>
+<section class="part"><div class="text"><h2>What I’m still unsure about</h2>
+<p>I haven’t tested Trace with other designers yet. So far it’s been my own project and simulated interviews. An instructor also asked me a question I keep thinking about: even if a quote is real, how do you know it’s the right one? A word-for-word match proves someone said it. It doesn’t prove I understood them.</p>
+<p>Next, I want to use Trace on real, messier research, and decide what “accurate” means before I add anything new.</p>
+</div><div class="margin"></div></section>
+</article>
+<div class="wrap next"><p>Next project</p><a href="nutrition.html">Everyday Nutrition</a></div>
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+  <h2>Let’s work together.</h2>
+  <ul>
+    <li><a class="btn solid" href="mailto:ruilinw2@andrew.cmu.edu">Email me</a></li>
+    <li><a href="https://www.linkedin.com/in/ruilin-wu/">LinkedIn</a></li>
+    <li><a href="resume.pdf">Resume</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

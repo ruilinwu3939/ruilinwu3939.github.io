@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student–AI Research · Ruilin Wu</title>
+<meta name="description" content="How students really use an AI tutor.">
+<meta property="og:title" content="Student–AI Research · Ruilin Wu">
+<meta property="og:description" content="How students really use an AI tutor.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315151c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-weight='700' font-size='19' text-anchor='middle' fill='%23ffd14d' transform='rotate(-8 16 16)'%3ER%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html">Ruilin Wu</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="resume.pdf">Resume</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="case">
+<header class="case-hero c-tan"><div class="wrap">
+  <div><p class="name2">Digital Learning Lab, UC Irvine</p><h1>Student–AI Research</h1><p class="lede">Engineering students were writing with an AI tutor. I read what they asked for, then measured whether it showed in their scores.</p></div>
+  <div class="stage" role="img" aria-label="Student messages sorted into three groups: asking for feedback, asking for revision, and pushing back on the AI."><div class="st" aria-hidden="true"><div class="rs-ring" style="left:2em;top:5em"><b>Feedback</b></div><div class="rs-ring" style="left:12em;top:5em"><b>Revision</b></div><div class="rs-ring" style="left:22em;top:5em"><b>Pushing back</b></div><i class="rs-dot" style="--x:5.3em;--y:8.3em;--k:#e0a100"></i><i class="rs-dot" style="--x:7.3em;--y:8.7em;--k:#e0a100"></i><i class="rs-dot" style="--x:3.3em;--y:8.8em;--k:#e0a100"></i><i class="rs-dot" style="--x:5.8em;--y:10.4em;--k:#e0a100"></i><i class="rs-dot" style="--x:4.7em;--y:6.3em;--k:#e0a100"></i><i class="rs-dot" style="--x:7.0em;--y:6.6em;--k:#e0a100"></i><i class="rs-dot" style="--x:3.6em;--y:10.7em;--k:#e0a100"></i><i class="rs-dot" style="--x:15.3em;--y:8.3em;--k:#f4553f"></i><i class="rs-dot" style="--x:17.3em;--y:8.7em;--k:#f4553f"></i><i class="rs-dot" style="--x:13.3em;--y:8.8em;--k:#f4553f"></i><i class="rs-dot" style="--x:15.8em;--y:10.4em;--k:#f4553f"></i><i class="rs-dot" style="--x:14.7em;--y:6.3em;--k:#f4553f"></i><i class="rs-dot" style="--x:17.0em;--y:6.6em;--k:#f4553f"></i><i class="rs-dot" style="--x:13.6em;--y:10.7em;--k:#f4553f"></i><i class="rs-dot" style="--x:25.3em;--y:8.3em;--k:#46701a"></i><i class="rs-dot" style="--x:27.3em;--y:8.7em;--k:#46701a"></i><i class="rs-dot" style="--x:23.3em;--y:8.8em;--k:#46701a"></i><i class="rs-dot" style="--x:25.8em;--y:10.4em;--k:#46701a"></i><i class="rs-dot" style="--x:24.7em;--y:6.3em;--k:#46701a"></i><i class="rs-dot" style="--x:27.0em;--y:6.6em;--k:#46701a"></i><i class="rs-dot" style="--x:23.6em;--y:10.7em;--k:#46701a"></i></div></div>
+</div></header>
+<div class="wrap"><dl class="facts"><div><dt>Role</dt><dd>Research assistant</dd></div><div><dt>Methods</dt><dd>Qualitative coding, statistics</dd></div><div><dt>Timeline</dt><dd>2024–2026</dd></div><div><dt>Tools</dt><dd>Python, R, NLTK, regression</dd></div></dl><dl class="outcomes"><div class="t-y"><dt>317</dt><dd>engineering students</dd></div><div class="t-m"><dt>22,914</dt><dd>chat messages analyzed</dd></div><div class="t-c"><dt>8,878</dt><dd>messages coded by hand</dd></div><div class="t-l"><dt>7</dt><dd>codes in the codebook</dd></div></dl></div>
+<article class="wrap story c-tan">
+<section class="part"><div class="text"><p>PapyrusAI is a writing tutor used in engineering courses at UC Irvine. It asks students questions instead of writing the paper for them. Our lab wanted to understand what students were actually doing with it, and whether that had anything to do with how well they did.</p>
+<p>We came at it from two directions. I read the messages to understand what students were trying to do, and I ran the numbers to see whether any of it related to their grades.</p>
+</div><div class="margin"></div></section>
+<section class="part"><div class="text"><h2>Reading 8,878 messages</h2>
+<p>The first author and I co-created the codebook, starting from a classic model of how people write and adding what we saw in the chats. We each coded the same 300 messages alone, compared answers, and talked through the ones we disagreed on. After five rounds we agreed reliably (Cohen’s kappa above 0.6), and split the rest.</p>
+<p>It’s harder than it sounds. Try a few messages I made up for practice:</p>
+<div class="coder" data-coder><p class="cq">Loading the first message…</p><div class="opts"><button type="button" value="0">Feedback or evaluation</button><button type="button" value="1">Revise student text</button><button type="button" value="2">Revise AI text</button><button type="button" value="3">Request for generation</button><button type="button" value="4">Language edits</button><button type="button" value="5">Provide writing context</button><button type="button" value="6">Be the boss</button></div><p class="say" aria-live="polite">Which code fits best?</p><button type="button" class="btn" data-next>Next message</button></div>
+<noscript><p>The coding exercise needs JavaScript.</p></noscript>
+</div><div class="margin"><aside class="mn"><b>Qualitative coding</b><p>Turning messy language into categories that two people can apply the same way.</p></aside><aside class="mn"><b>Inter-rater reliability</b><p>Cohen’s kappa measures how much two coders agree beyond luck.</p></aside></div></section>
+<section class="part"><div class="text"><h2>Students used it as a reviewer, not a ghostwriter</h2>
+<figure class="fig "><ul class="bars"><li><span>Asked for feedback</span><i class="br" style="--w:82.96%">24.4%</i></li><li><span>Asked it to revise their own text</span><i class="br" style="--w:64.25999999999999%">18.9%</i></li><li><span>Questioned or directed it</span><i class="br" style="--w:54.06%">15.9%</i></li><li><span>Asked it to revise its own text</span><i class="lite" style="--w:6.12%">1.8%</i></li></ul><figcaption>Share of coded messages from Spring 2024. Four of the seven codes are shown.</figcaption></figure>
+<p>The most common request was some version of “How is this?” But students also questioned the AI and told it what to do. We called that code “Be the boss,” a name borrowed from Tate et al. (2025).</p>
+<p>How the instructor used the tool mattered a lot. In one class that used it for a debate, 91% of messages were students challenging the AI.</p>
+</div><div class="margin"></div></section>
+<section class="part"><div class="text"><h2>Did using it more mean better grades?</h2>
+<p>Barely. I compared usage with final scores for 317 students and 22,914 messages across four quarters. Everything we could measure about usage explained less than 3% of the difference in scores (adjusted R² = .026, p = .031).</p>
+<p>The result was statistically significant and practically small, and I think it matters to say both. The strongest link was the average number of conversations per module (r = .19), and even that was weak. With no control group, we can’t claim the tool caused anything.</p>
+</div><div class="margin"><aside class="mn"><b>Correlation and regression</b><p>I looked at message counts, length, response time and use per module, for both instructors together and separately.</p></aside></div></section>
+<section class="part"><div class="text"><h2>Where this went</h2>
+<p>Our short paper, <a href="https://repository.isls.org/handle/1/12801"><i>Redistributing Cognition in AI-Supported Writing</i></a>, was published at ICLS 2026 (pages 1508–1512), by Jaeyoon Choi, <b>Ruilin Wu</b>, Tamara Tate, Waverly Tseng, Beth Harnick-Shapiro, Soobin Yim and Mark Warschauer. I also presented the usage analysis in two posters.</p>
+<div class="posters"><a href="media/posters/uci-symposium-2025.pdf"><img src="media/posters/uci-symposium-2025.webp" width="1400" height="1050" loading="lazy" alt="Poster: Examining the Impact of an AI-powered Writing Platform in Upper-division Engineering Courses, May 2025, poster finalist"><b>UCI Undergraduate Research Symposium</b><span>May 2025, poster finalist. Open the PDF</span></a><a href="media/posters/aaas-s-stem-2025.pdf"><img src="media/posters/aaas-s-stem-2025.webp" width="1400" height="1050" loading="lazy" alt="Poster: Examining the Impact of an AI-powered Writing Platform in Upper-division Engineering Courses, October 2025, San Diego"><b>AAAS S-STEM Scholars Meeting</b><span>October 2025, San Diego. Open the PDF</span></a></div>
+</div><div class="margin"></div></section>
+</article>
+<div class="wrap next"><p>Next project</p><a href="internfit.html">InternFit</a></div>
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+  <h2>Let’s work together.</h2>
+  <ul>
+    <li><a class="btn solid" href="mailto:ruilinw2@andrew.cmu.edu">Email me</a></li>
+    <li><a href="https://www.linkedin.com/in/ruilin-wu/">LinkedIn</a></li>
+    <li><a href="resume.pdf">Resume</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>
