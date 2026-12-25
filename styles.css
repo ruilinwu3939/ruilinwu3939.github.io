@@ -90,12 +90,6 @@ a { color: inherit; text-underline-offset: .25em; }
 .edu span { display: block; font-size: .88rem; line-height: 1.55; color: var(--muted); }
 .edu span:first-of-type { color: var(--ink); }
 
-.do-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.do-grid li { position: relative; background: #fff; border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
-.do-grid svg { width: 40px; height: 40px; padding: 9px; border-radius: 11px; background: var(--c); fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.do-grid li:not(:last-child)::after { content: "→"; position: absolute; z-index: 1; right: -21px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .8rem; line-height: 1; }
-.do-grid h3 { margin-top: 14px; }
-.do-grid p { color: var(--muted); font-size: .88rem; line-height: 1.5; margin-top: 4px; }
 
 .works { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
 .workcard { grid-column: span 2; display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); text-decoration: none; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
@@ -271,8 +265,6 @@ a { color: inherit; text-underline-offset: .25em; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 960px) {
-  .do-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .do-grid li::after { display: none !important; }
   .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workcard, .workcard:nth-child(-n + 2) { grid-column: auto; }
   .workcard:first-child { grid-column: 1 / -1; }
@@ -333,10 +325,6 @@ a { color: inherit; text-underline-offset: .25em; }
 .edu li:not(:last-child)::after { left: 4px; top: 22px; width: 1px; background: #a59c8f; }
 .edu small { color: var(--muted); }
 
-.do-grid li { border: 1px solid var(--rule); border-radius: 2px; box-shadow: none; padding: 22px; }
-.do-grid li:not(:last-child)::after { content: none; }
-.do-grid small { display: flex; justify-content: space-between; margin-bottom: 26px; font: 400 1.5rem/1 var(--display); }
-.do-grid small i { font: 400 1rem/1.5 var(--body); color: var(--muted); }
 
 .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4.5vw, 60px) clamp(20px, 2.6vw, 32px); }
 .workcard, .workcard:nth-child(n) { grid-column: auto; background: none; border-radius: 0; box-shadow: none; overflow: visible; transform: none; }
@@ -351,7 +339,6 @@ a { color: inherit; text-underline-offset: .25em; }
 .workcard.lead h3 { font-size: 2.1rem; }
 .mock .win { border-radius: 4px 4px 0 0; }
 .mock .win::before { background: linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px no-repeat; height: 14px; }
-.do-grid h3 { margin-top: 0; }
 
 .rs-ring b { font-size: .8em; }
 .foot { margin-top: 0; }
@@ -373,33 +360,6 @@ a { color: inherit; text-underline-offset: .25em; }
 }
 
 /* ---------- Interactions: still until someone hovers, focuses or taps ---------- */
-.do-grid li { padding: 0; transition: border-color .25s; }
-.do-grid a { display: block; height: 100%; padding: 22px; text-decoration: none; }
-.do-grid li:has(:hover, :focus-visible, .play) { border-color: var(--ink); }
-.do-grid small { margin-bottom: 12px; }
-.do-grid .fig { width: 100%; max-width: 200px; height: auto; padding: 0; margin: 0 0 18px; border-radius: 0; background: none; overflow: visible; stroke: #a59c8f; stroke-width: 1.5; }
-.fig * { transition: all .25s; }
-.fig circle { fill: #a59c8f; stroke: none; }
-.fig .draw { stroke: var(--ink); stroke-dasharray: 1; stroke-dashoffset: 1; }
-.fig .mark { fill: #ffe08a; stroke: none; transform: scaleX(0); transform-origin: 8px 0; }
-.fig .frame { stroke-dasharray: 4 4; }
-.fig .parts rect { fill: transparent; stroke-dasharray: 3 3; }
-.fig .bar { fill: var(--quiet); }
-.fig .grow { transform-origin: 0 86px; transform: scaleY(.78); }
-.fig text { fill: var(--ink); stroke: none; font: 500 12px var(--body); opacity: 0; }
-.do-grid .seen { display: block; margin-top: 14px; font-size: .82rem; font-weight: 500; opacity: 0; transition: opacity .25s; text-decoration: underline; text-underline-offset: .3em; }
-.do-grid a:is(:hover, :focus-visible, .play) .seen { opacity: 1; }
-.do-grid a:is(:hover, :focus-visible, .play) .fig circle { fill: var(--ink); transform: translate(var(--x), var(--y)); transition: all .6s cubic-bezier(.3, .8, .3, 1) var(--d); }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .draw { stroke-dashoffset: 0; transition: stroke-dashoffset .7s .5s; }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .dim { opacity: .45; }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .mark { transform: none; transition: transform .6s .1s; }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .key { stroke: var(--ink); stroke-width: 2; }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .frame { stroke: var(--ink); stroke-dasharray: none; }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .parts rect { fill: var(--ink); stroke: transparent; transition: all .3s var(--d); }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .parts .hot { fill: #ffd966; }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .bar { stroke: var(--ink); }
-.do-grid a:is(:hover, :focus-visible, .play) .fig .grow { fill: #ffd966; transform: none; transition: all .6s cubic-bezier(.3, .8, .3, 1); }
-.do-grid a:is(:hover, :focus-visible, .play) .fig text { opacity: 1; transition: opacity .3s .5s; }
 
 /* Project scenes: 32em wide, 18.3em tall */
 .workcard .art { position: relative; }
@@ -489,10 +449,9 @@ a { color: inherit; text-underline-offset: .25em; }
 .foot.coffee .stain { opacity: .26; transform: rotate(-14deg); }
 
 @media (hover: none) {
-  .do-grid .seen, .portrait figcaption span { opacity: 1; }
+  .portrait figcaption span { opacity: 1; }
 }
 @media (max-width: 760px) {
-  .do-grid a { padding: 18px 16px; }
   .stain { left: auto; right: -40px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -531,4 +490,28 @@ a { color: inherit; text-underline-offset: .25em; }
 .say { background: var(--quiet); }
 .next { padding-bottom: clamp(48px, 6vw, 72px); }
 @media (max-width: 960px) { .mn { border-top: 0; border-left: 1px solid var(--ink); }
+}
+
+/* ---------- What I do ---------- */
+.do-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.do-grid > li { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-radius: 2px; padding: 22px; transition: border-color .25s; }
+.do-grid > li:not(:last-child)::after { content: "→"; position: absolute; z-index: 1; right: -21px; top: 30px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .8rem; line-height: 1; }
+.do-grid svg { width: 44px; height: 44px; padding: 10px; border-radius: 2px; background: var(--baby); fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.do-grid h3 { margin-top: 18px; }
+.do-grid p { color: var(--muted); font-size: .88rem; line-height: 1.5; margin: 4px 0 18px; }
+.do-grid ul { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 14px; font-size: .84rem; font-weight: 500; line-height: 1.45; }
+.do-grid ul li + li { margin-top: 6px; }
+@media (hover: hover) {
+  .do-grid > li:hover { border-color: var(--ink); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .do-grid > li:hover svg * { stroke-dasharray: 1; animation: draw .8s ease-out; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 960px) {
+  .do-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .do-grid > li::after { display: none !important; }
+}
+@media (max-width: 480px) {
+  .do-grid > li { padding: 18px 16px; }
 }
