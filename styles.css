@@ -537,7 +537,6 @@ h1, h2, .edu h3, .workcard h3, .mn h3, .brand { color: var(--blue); }
 .proof span { margin-top: 14px; font-size: .92rem; line-height: 1.5; }
 .pane h3 { font: 600 1.65rem/1.2 var(--display); color: var(--blue); text-wrap: balance; }
 .pane p { margin-top: 12px; color: var(--muted); }
-.pane small { display: none; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .chips li { padding: 7px 14px; border-radius: 12px; background: #fff; font-size: .84rem; font-weight: 500; }
 .js .pane:not([hidden]) > * { animation: settle .3s ease-out; }
@@ -577,10 +576,11 @@ h1, h2, .edu h3, .workcard h3, .mn h3, .brand { color: var(--blue); }
   .pane { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .pick { display: block; } .pick-list { display: none; }
-  .pane, .pane[hidden] { display: grid; min-height: 0; padding: 14px 14px 24px; border-radius: 28px; gap: 20px; }
-  .pane small { display: block; }
-  .pane + .pane { margin-top: 16px; }
+  .pick { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 20px; }
+  .pick-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .pick-list button { flex-direction: column-reverse; justify-content: center; gap: 8px; padding: 10px 2px; border-radius: 18px; font-size: .78rem; text-align: center; }
+  .pick-list svg { width: 44px; height: 44px; padding: 12px; border-radius: 14px; }
+  .pane { min-height: 0; padding: 12px 12px 22px; border-radius: 26px; gap: 18px; }
   .pane > div:last-child { padding-inline: 10px; }
   .proof { padding: 22px; border-radius: 22px; }
   .duo.solo { grid-template-columns: minmax(0, 1fr); }
@@ -602,4 +602,10 @@ h1, h2 { font-weight: 600; line-height: 1.18; letter-spacing: .01em; }
 @media (max-width: 760px) { .workcard.lead h3 { font-size: 1.28rem; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media (max-width: 370px) {
+  .brand { font-size: 1.08rem; }
+  .site-head .cup { width: 34px; margin-right: 0; }
+  .site-head ul { gap: 0; }
+  .site-head li a { padding-inline: 6px; font-size: .8rem; }
 }

@@ -96,7 +96,7 @@
   }
 })();
 
-// What I do: pick one on the left, read it on the right. Phones show all four.
+// What I do: pick one, read it in the panel.
 (() => {
   const list = document.querySelector(".pick-list");
   if (!list) return;
