@@ -8,13 +8,14 @@
 <meta property="og:title" content="Ruilin Wu · Product, data and AI">
 <meta property="og:description" content="Ruilin Wu designs and builds AI-powered products for learning and human decision-making.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315151c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-weight='700' font-size='19' text-anchor='middle' fill='%23ffd14d'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,800&display=swap">
-<link rel="stylesheet" href="styles.css?v=cd9fd9a7">
-<script src="script.js?v=b4c6cc71" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,800&display=swap">
+<link rel="stylesheet" href="styles.css?v=dc6601f5">
+<script src="script.js?v=bc5019d2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,8 +31,9 @@
 <main id="main">
 <section class="hero"><div class="wrap">
   <div class="hero-copy">
-    <h1 class="hello">Hi! I am<br><span>Ruilin Wu</span></h1>
-    <p class="hero-line">I design and build AI-powered products for learning and human decision-making.</p>
+    <p class="who">Ruilin Wu</p>
+    <h1 class="say-hi">I study how people decide, then build what helps.</h1>
+    <p class="hero-line">Working between <a class="peek" href="internfit.html">product<img src="media/proto/internfit-2.webp" alt=""></a>, <a class="peek" href="nutrition.html">data<img src="media/proto/nutrition-1.webp" alt=""></a> and <a class="peek" href="trace.html">AI<img src="media/proto/trace-3.webp" alt=""></a>, mostly on tools for learning and everyday decisions.</p>
     <div class="btns"><a class="btn solid" href="#work">View my work</a><a class="btn" href="resume.pdf">Resume</a><a class="btn" href="https://www.linkedin.com/in/ruilin-wu/">LinkedIn</a></div>
   </div>
   <figure class="portrait"><img src="media/portrait.jpg" width="880" height="1100" alt="Ruilin Wu in a sleeveless white dress, resting both hands on a ledge beside a building with tall arches"><figcaption>Product, data and AI<span>, and a lot of coffee</span></figcaption></figure>
@@ -46,12 +48,15 @@
 
 <section class="sec"><div class="wrap">
   <h2 class="big line">What I do</h2>
-  <ul class="do-grid">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg><h3>Analyze</h3><p>Clean messy data, look for patterns, and use statistics to check whether they hold up.</p><ul><li>Python, R and SQL</li><li>Regression and random forest</li><li>Data cleaning and visualization</li></ul></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="10.5" cy="10.5" r="6.5"/><path pathLength="1" d="M15.5 15.5L21 21M8 10.5h5"/></svg><h3>Research</h3><p>Talk to people and watch how they work, to understand the problem before designing for it.</p><ul><li>Think-aloud sessions</li><li>Cognitive task analysis</li><li>Qualitative coding</li></ul></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><h3>Build</h3><p>Turn findings into working products, from a first prototype to an AI-powered web app.</p><ul><li>Next.js, TypeScript and Java</li><li>Claude API and LLM agents</li><li>Supabase and Figma</li></ul></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></svg><h3>Evaluate</h3><p>Run A/B tests and hypothesis tests to see what worked, what didn’t, and what to change.</p><ul><li>A/B testing</li><li>Hypothesis testing</li><li>Usability testing</li></ul></li>
-  </ul>
+  <div class="pick">
+    <div class="pick-list" aria-label="What I do"><button type="button" id="t0" data-pane="p0">Analyze<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg></button><button type="button" id="t1" data-pane="p1">Research<svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="10.5" cy="10.5" r="6.5"/><path pathLength="1" d="M15.5 15.5L21 21M8 10.5h5"/></svg></button><button type="button" id="t2" data-pane="p2">Build<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></button><button type="button" id="t3" data-pane="p3">Evaluate<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></svg></button></div>
+    <div class="panes">
+    <div class="pane" id="p0"><div class="proof"><b>22,914</b><span>student messages to an AI tutor, analyzed alongside final grades</span></div><div><small>Analyze</small><h3>Find what messy data is really saying</h3><p>Clean it, model it, and be honest about how much it explains. Sometimes the useful answer is that a pattern is real but small.</p><ul class="chips" aria-label="Skills"><li>Python</li><li>R</li><li>SQL</li><li>pandas</li><li>scikit-learn</li><li>NLTK</li><li>Regression</li></ul></div></div>
+    <div class="pane" id="p1"><div class="proof"><b>8,878</b><span>student messages our team coded by hand, with a codebook I co-created</span></div><div><small>Research</small><h3>Understand people before designing for them</h3><p>Watch someone do the task, listen to how they explain it, and look for the step they don’t notice they’re missing.</p><ul class="chips" aria-label="Skills"><li>Qualitative coding</li><li>Cognitive task analysis</li><li>Think-aloud sessions</li></ul></div></div>
+    <div class="pane" id="p2"><div class="proof"><b>3</b><span>web apps you can open and try today, one built with a teammate</span></div><div><small>Build</small><h3>Turn an idea into something people can use</h3><p>Take it from a rough sketch to a working app, including the AI, the database and the screens in between.</p><ul class="chips" aria-label="Skills"><li>Next.js</li><li>TypeScript</li><li>Java</li><li>Supabase</li><li>Claude API</li><li>Notion API</li><li>Figma</li><li>CapCut</li></ul></div></div>
+    <div class="pane" id="p3"><div class="proof"><b>+11 pts</b><span>average score gain among 32 learners (p &lt; .001)</span></div><div><small>Evaluate</small><h3>Check whether it actually worked</h3><p>Put it in front of real people, compare versions fairly, and report the result even when the answer is “no difference.”</p><ul class="chips" aria-label="Skills"><li>A/B testing</li><li>Hypothesis testing</li><li>Usability testing</li></ul></div></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="sec" id="work"><div class="wrap">
@@ -66,7 +71,7 @@
       <div class="txt"><h3>Everyday Nutrition</h3><em>Learning product, A/B test</em><p>Practice food decisions in 40 minutes.</p><span class="go">View project →</span></div>
     </a>
     <a class="workcard" href="research.html" data-play>
-      <div class="art"><div class="stage" role="img" aria-label="Student messages sorted into three groups: asking for feedback, asking for revision, and pushing back on the AI."><div class="st" aria-hidden="true"><div class="rs-ring" style="left:2em;top:5em"><b>Feedback</b></div><div class="rs-ring" style="left:12em;top:5em"><b>Revision</b></div><div class="rs-ring" style="left:22em;top:5em"><b>Pushing back</b></div><i class="rs-dot" style="--x:5.3em;--y:8.3em;--sx:2.8em;--sy:-5.0em;--k:#fff"></i><i class="rs-dot" style="--x:7.3em;--y:8.7em;--sx:5.0em;--sy:-4.7em;--k:#fff"></i><i class="rs-dot" style="--x:3.3em;--y:8.8em;--sx:0.4em;--sy:-1.6em;--k:#fff"></i><i class="rs-dot" style="--x:5.8em;--y:10.4em;--sx:20.1em;--sy:2.0em;--k:#fff"></i><i class="rs-dot" style="--x:4.7em;--y:6.3em;--sx:17.2em;--sy:-1.4em;--k:#fff"></i><i class="rs-dot" style="--x:7.0em;--y:6.6em;--sx:9.0em;--sy:-1.0em;--k:#fff"></i><i class="rs-dot" style="--x:3.6em;--y:10.7em;--sx:2.9em;--sy:-7.3em;--k:#fff"></i><i class="rs-dot" style="--x:15.3em;--y:8.3em;--sx:-7.7em;--sy:5.8em;--k:#15151c"></i><i class="rs-dot" style="--x:17.3em;--y:8.7em;--sx:6.3em;--sy:3.8em;--k:#15151c"></i><i class="rs-dot" style="--x:13.3em;--y:8.8em;--sx:9.5em;--sy:-4.3em;--k:#15151c"></i><i class="rs-dot" style="--x:15.8em;--y:10.4em;--sx:-5.7em;--sy:-0.2em;--k:#15151c"></i><i class="rs-dot" style="--x:14.7em;--y:6.3em;--sx:6.3em;--sy:6.8em;--k:#15151c"></i><i class="rs-dot" style="--x:17.0em;--y:6.6em;--sx:7.9em;--sy:-3.5em;--k:#15151c"></i><i class="rs-dot" style="--x:13.6em;--y:10.7em;--sx:4.2em;--sy:0.0em;--k:#15151c"></i><i class="rs-dot" style="--x:25.3em;--y:8.3em;--sx:-10.1em;--sy:-4.0em;--k:#a59c8f"></i><i class="rs-dot" style="--x:27.3em;--y:8.7em;--sx:-13.0em;--sy:-5.5em;--k:#a59c8f"></i><i class="rs-dot" style="--x:23.3em;--y:8.8em;--sx:3.0em;--sy:4.5em;--k:#a59c8f"></i><i class="rs-dot" style="--x:25.8em;--y:10.4em;--sx:-9.6em;--sy:-4.5em;--k:#a59c8f"></i><i class="rs-dot" style="--x:24.7em;--y:6.3em;--sx:0.9em;--sy:3.1em;--k:#a59c8f"></i><i class="rs-dot" style="--x:27.0em;--y:6.6em;--sx:-2.1em;--sy:6.4em;--k:#a59c8f"></i><i class="rs-dot" style="--x:23.6em;--y:10.7em;--sx:-8.4em;--sy:-3.3em;--k:#a59c8f"></i></div></div></div>
+      <div class="art"><div class="stage" role="img" aria-label="Student messages sorted into three groups: asking for feedback, asking for revision, and pushing back on the AI."><div class="st" aria-hidden="true"><div class="rs-ring" style="left:2em;top:5em"><b>Feedback</b></div><div class="rs-ring" style="left:12em;top:5em"><b>Revision</b></div><div class="rs-ring" style="left:22em;top:5em"><b>Pushing back</b></div><i class="rs-dot" style="--x:5.3em;--y:8.3em;--sx:2.8em;--sy:-5.0em;--k:#fff"></i><i class="rs-dot" style="--x:7.3em;--y:8.7em;--sx:5.0em;--sy:-4.7em;--k:#fff"></i><i class="rs-dot" style="--x:3.3em;--y:8.8em;--sx:0.4em;--sy:-1.6em;--k:#fff"></i><i class="rs-dot" style="--x:5.8em;--y:10.4em;--sx:20.1em;--sy:2.0em;--k:#fff"></i><i class="rs-dot" style="--x:4.7em;--y:6.3em;--sx:17.2em;--sy:-1.4em;--k:#fff"></i><i class="rs-dot" style="--x:7.0em;--y:6.6em;--sx:9.0em;--sy:-1.0em;--k:#fff"></i><i class="rs-dot" style="--x:3.6em;--y:10.7em;--sx:2.9em;--sy:-7.3em;--k:#fff"></i><i class="rs-dot" style="--x:15.3em;--y:8.3em;--sx:-7.7em;--sy:5.8em;--k:#3f66b5"></i><i class="rs-dot" style="--x:17.3em;--y:8.7em;--sx:6.3em;--sy:3.8em;--k:#3f66b5"></i><i class="rs-dot" style="--x:13.3em;--y:8.8em;--sx:9.5em;--sy:-4.3em;--k:#3f66b5"></i><i class="rs-dot" style="--x:15.8em;--y:10.4em;--sx:-5.7em;--sy:-0.2em;--k:#3f66b5"></i><i class="rs-dot" style="--x:14.7em;--y:6.3em;--sx:6.3em;--sy:6.8em;--k:#3f66b5"></i><i class="rs-dot" style="--x:17.0em;--y:6.6em;--sx:7.9em;--sy:-3.5em;--k:#3f66b5"></i><i class="rs-dot" style="--x:13.6em;--y:10.7em;--sx:4.2em;--sy:0.0em;--k:#3f66b5"></i><i class="rs-dot" style="--x:25.3em;--y:8.3em;--sx:-10.1em;--sy:-4.0em;--k:#f3cf6b"></i><i class="rs-dot" style="--x:27.3em;--y:8.7em;--sx:-13.0em;--sy:-5.5em;--k:#f3cf6b"></i><i class="rs-dot" style="--x:23.3em;--y:8.8em;--sx:3.0em;--sy:4.5em;--k:#f3cf6b"></i><i class="rs-dot" style="--x:25.8em;--y:10.4em;--sx:-9.6em;--sy:-4.5em;--k:#f3cf6b"></i><i class="rs-dot" style="--x:24.7em;--y:6.3em;--sx:0.9em;--sy:3.1em;--k:#f3cf6b"></i><i class="rs-dot" style="--x:27.0em;--y:6.6em;--sx:-2.1em;--sy:6.4em;--k:#f3cf6b"></i><i class="rs-dot" style="--x:23.6em;--y:10.7em;--sx:-8.4em;--sy:-3.3em;--k:#f3cf6b"></i></div></div></div>
       <div class="txt"><h3>Student–AI Research</h3><em>Qualitative and quantitative research</em><p>How students really use an AI tutor.</p><span class="go">View project →</span></div>
     </a>
     <a class="workcard" href="internfit.html" data-play>
@@ -80,9 +85,9 @@
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap duo">
+<section class="sec"><div class="wrap duo solo">
   <div><h2 class="big">Experience</h2><ul class="cv"><li><span><b>Project Management Intern</b>BOUN Consulting</span><small>2026</small></li><li><span><b>Undergraduate Research Assistant</b>Digital Learning Lab, UC Irvine</span><small>2024–2026</small></li><li><span><b>Capstone Researcher</b>Children’s Hospital of Orange County</span><small>2025</small></li></ul></div>
-  <div><h2 class="big">Skills</h2><dl class="cv"><div><dt>Data</dt><dd>Python, R, SQL, pandas, scikit-learn, NLTK</dd></div><div><dt>Apps and AI</dt><dd>Java, TypeScript, Next.js, Supabase, Claude API, Notion API</dd></div><div><dt>Methods</dt><dd>A/B testing, Hypothesis testing, Regression, Qualitative coding</dd></div><div><dt>Design</dt><dd>Figma, CapCut</dd></div><div><dt>Languages</dt><dd>English, Cantonese, Mandarin</dd></div></dl></div>
+  <div><h2 class="big">Languages</h2><ul class="cv"><li><b>English</b></li><li><b>Cantonese</b></li><li><b>Mandarin</b></li></ul></div>
 </div></section>
 </main>
 <footer class="foot" id="contact"><div class="wrap">

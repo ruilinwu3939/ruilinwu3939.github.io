@@ -95,3 +95,33 @@
     document.querySelectorAll("[data-play]").forEach((el) => seen.observe(el));
   }
 })();
+
+// What I do: pick one on the left, read it on the right. Phones show all four.
+(() => {
+  const list = document.querySelector(".pick-list");
+  if (!list) return;
+  const tabs = [...list.children];
+  const choose = (tab) => tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.dataset.pane).hidden = !on;
+  });
+  list.setAttribute("role", "tablist");
+  tabs.forEach((t, i) => {
+    const pane = document.getElementById(t.dataset.pane);
+    t.setAttribute("role", "tab");
+    t.setAttribute("aria-controls", pane.id);
+    pane.setAttribute("role", "tabpanel");
+    pane.setAttribute("aria-labelledby", t.id);
+    t.addEventListener("click", () => choose(t));
+    t.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      choose(next); next.focus();
+    });
+  });
+  choose(tabs[0]);
+})();
